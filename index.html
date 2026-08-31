@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>《催化裂化化学与工艺》知识图谱</title>
+<script src="https://unpkg.com/three@0.150.1/build/three.min.js"></script>
+<script src="https://unpkg.com/3d-force-graph@1.70.12/dist/3d-force-graph.min.js"></script>
+<script src="https://unpkg.com/three-spritetext"></script>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;font-family:Arial,"Microsoft YaHei",sans-serif;background:#fff;color:#222}#graph{position:absolute;inset:0}
+#left{position:absolute;left:12px;top:12px;width:440px;max-height:calc(100vh - 24px);overflow:auto;background:rgba(255,255,255,.98);border:1px solid #d7d7d7;border-radius:10px;padding:12px;z-index:1000;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+h2{font-size:19px;margin:0 0 9px;padding-bottom:8px;border-bottom:2px solid #226296}.sub{font-size:10px;color:#777;margin-top:-4px;margin-bottom:8px}.section{background:#fafafa;border:1px solid #e6e6e6;border-radius:7px;padding:8px;margin-bottom:8px}.st{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:6px}.pill{font-size:10px;font-weight:400;background:#e8e8e8;border-radius:10px;padding:2px 7px;color:#555}
+.module{width:100%;text-align:left;border:1px solid #ccc;background:#fff;border-radius:6px;padding:8px;margin-bottom:4px;cursor:pointer;font-size:10.5px}.module.active{background:#e8f2fa;border-color:#24669b;box-shadow:inset 3px 0 0 #24669b;font-weight:700}.module .n{float:right;color:#777;font-size:10px}.note{font-size:10.5px;color:#555;line-height:1.5;background:#eef4f8;border-radius:5px;padding:7px}.group-title{font-size:11px;font-weight:700;margin:8px 0 4px;color:#444}
+.facet{border:1px solid #d7d7d7;border-radius:6px;background:#fff;margin:5px 0;overflow:hidden}.fh{display:flex;gap:7px;padding:7px 8px;background:#f3f3f3;cursor:pointer;align-items:center}.fh strong{flex:1;font-size:11.5px}.fh .n{font-size:10px;color:#666}.fb{display:none;padding:7px}.facet.open .fb{display:block}.q{width:100%;padding:6px;border:1px solid #ccc;border-radius:5px;margin-bottom:5px;font-size:10.5px}.rows{max-height:150px;overflow:auto;border:1px solid #e2e2e2;border-radius:4px}.row{display:flex;gap:5px;padding:4px;border-bottom:1px solid #f0f0f0;font-size:10.3px}.row label{flex:1;cursor:pointer;word-break:break-word}
+.range{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center}.range input{width:100%;padding:6px;border:1px solid #ccc;border-radius:5px;font-size:10.5px}.range select{max-width:110px;padding:6px;border:1px solid #ccc;border-radius:5px;background:#fff;font-size:10px}.hint{font-size:9.5px;color:#777;margin-top:5px;line-height:1.4}.chips{display:flex;flex-wrap:wrap;gap:4px}.chip{font-size:9.5px;background:#eef3f7;border:1px solid #cedbe5;border-radius:12px;padding:3px 6px}.chip button{border:0;background:none;cursor:pointer;padding:0 0 0 4px}
+.control-row{display:flex;gap:8px;align-items:center;font-size:10.5px;flex-wrap:wrap}.control-row select{padding:5px;border:1px solid #ccc;border-radius:5px;background:#fff}.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.actions button{border:0;border-radius:5px;color:#fff;font-weight:700;padding:9px;cursor:pointer}#search{background:#32865d}#reset{background:#bf4a3e}#center{background:#3178c6;grid-column:1/span 2}#status{font-size:10.5px;color:#555;background:#f0f3f5;border-radius:5px;padding:7px;margin-top:7px;line-height:1.45}
+#right{position:absolute;right:0;top:0;width:540px;height:100vh;overflow:auto;background:#fff;border-left:1px solid #ddd;padding:17px;z-index:1100;box-shadow:-4px 0 18px rgba(0,0,0,.14);display:none}#close{float:right;border:0;background:#eee;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer}.title{font-size:20px;font-weight:700;margin:4px 36px 8px 0}.meta{font-size:11px;color:#555;line-height:1.6}.card{border:1px solid #ddd;border-radius:7px;padding:8px;margin:7px 0;background:#fcfcfc}.text{font-size:11px;line-height:1.5;white-space:pre-wrap;background:#fff;border-left:3px solid #91acc1;padding:7px;margin-top:5px}.page{display:block;width:100%;height:auto;border:1px solid #d6d6d6;border-radius:4px;margin-top:7px}
+#legend{position:absolute;left:455px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.94);border:1px solid #ddd;border-radius:6px;padding:6px;z-index:700;font-size:9.5px;max-width:calc(100vw - 1010px)}.leg{display:flex;gap:4px;align-items:center}.dot{width:10px;height:10px;border-radius:50%}
+.scene-tooltip{color:#000!important;background:rgba(255,255,255,.97)!important;border:1px solid #cfcfcf!important;border-radius:4px!important;padding:5px 7px!important;font-family:Arial,"Microsoft YaHei",sans-serif!important;font-weight:600!important}
+</style>
+</head>
+<body>
+<div id="graph"></div>
+<div id="left">
+<h2>《催化裂化化学与工艺》知识图谱</h2><div class="sub">v1.6 · M02–M07 上下文故事引擎 · 全模块共享节点</div>
+<div class="section"><div class="st"><span>① 选择知识模块</span><span id="mc" class="pill">已选 0 个</span></div><div id="mods"></div></div>
+<div class="section"><div id="modeNote" class="note">同一 canonical 实体在 01–07 中始终只有一个 node；模块只决定筛选入口与布局。</div></div>
+<div class="section"><div class="st"><span id="filterTitle">② 选择实体 / 条件</span><span id="fc" class="pill">0</span></div><div id="filters"><div class="meta">请先选择模块。</div></div></div>
+<div id="selbox" class="section" style="display:none"><div class="st"><span>已选标签</span><span id="sc" class="pill">0</span></div><div id="chips" class="chips"></div></div>
+<div class="section"><div class="control-row"><span id="caseControl"><span>实验显示</span> <select id="caseLimit"><option value="10">前10个</option><option value="25">前25个</option><option value="50">前50个</option><option value="ALL">全部</option></select></span></div></div>
+<div class="actions"><button id="search">③ 检索并生成 KG</button><button id="reset">重置</button><button id="center">居中显示</button></div><div id="status">请选择模块 → 实体 / 条件 → 检索。</div>
+</div>
+<div id="right"><button id="close">×</button><div id="info"></div></div><div id="legend"></div>
+<script>
+let GDATA={nodes:[],links:[]},CASE=null,EVID={},CFG=null,STORYCTX=null,FG=null;
+let NODE=new Map(),INC=new Map(),mods=new Set(),sel=new Set(),ranges={},COL={},SEEDSET={};
+const M01="M01_EXPERIMENTAL_OPERATIONAL_PERFORMANCE";
+const MODULE_ORDER=["M01_EXPERIMENTAL_OPERATIONAL_PERFORMANCE","M02_CATALYST_STRUCTURE_PROPERTY_FUNCTION","M03_REACTION_CHEMISTRY_PATHWAY_MECHANISM","M04_FEEDSTOCK_COMPOSITION_PROPERTY_REACTIVITY","M05_PROCESS_FLOW_EQUIPMENT_SYSTEM_ENGINEERING","M06_KINETICS_THERMODYNAMICS_QUANTITATIVE_MODELING","M07_TECHNOLOGY_EVOLUTION_INDUSTRIALIZATION"];
+const PAL=["#0057B8","#167A3F","#6A1B9A","#D55E00","#C62828","#5D4037","#AD1457","#455A64","#00796B","#3949AB","#00838F","#558B2F","#E65100","#7B1FA2","#37474F"];
+const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const uniq=a=>[...new Set((a||[]).filter(Boolean).map(String))];
+const gid=x=>(x&&typeof x==="object")?String(x.id):String(x);
+const pnum=v=>{if(v===null||v===undefined||v==="")return null;let m=String(v).match(/[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?/);return m?Number(m[0]):null};
+const normUnit=u=>String(u||"").trim().replaceAll("°C","℃").replaceAll("ºC","℃");
+
+const VIEW={
+ M02_CATALYST_STRUCTURE_PROPERTY_FUNCTION:{
+   title:"催化剂 → 结构/性质 → 催化功能 → 性能/产品",
+   roles:[
+     ["① 催化剂主体",["CATALYST","ZEOLITE","CATALYST_COMPONENT","MATERIAL"]],
+     ["② 结构 / 物化性质",["PROPERTY","PARAMETER","CONDITION","CATALYST_COMPONENT","ZEOLITE"]],
+     ["③ 催化功能 / 反应行为",["REACTION","PHENOMENON","CONCEPT"]],
+     ["④ 性能 / 产品",["RESULT","PRODUCT","PROPERTY","PHENOMENON"]]
+   ],
+   maxNodes:170,maxEdges:300,maxSteps:4
+ },
+ M03_REACTION_CHEMISTRY_PATHWAY_MECHANISM:{
+   title:"反应物 / 影响因素 → 反应/机理 → 中间转化 → 产品/结果",
+   roles:[
+     ["① 反应物 / 影响因素",["FEEDSTOCK","MATERIAL","CHEMICAL_SPECIES","CATALYST","ZEOLITE","CATALYST_COMPONENT","PROPERTY","PARAMETER","CONDITION"]],
+     ["② 反应 / 机理",["REACTION","MECHANISM"]],
+     ["③ 中间体 / 中间物种",["INTERMEDIATE","CHEMICAL_SPECIES","MATERIAL"]],
+     ["④ 产品 / 结果 / 现象",["PRODUCT","RESULT","PHENOMENON","CHEMICAL_SPECIES"]]
+   ],
+   maxNodes:180,maxEdges:320,maxSteps:5
+ },
+ M04_FEEDSTOCK_COMPOSITION_PROPERTY_REACTIVITY:{
+   title:"原料 → 组成 → 性质 → 反应性 → 产品/性能",
+   roles:[
+     ["① 原料主体",["FEEDSTOCK","MATERIAL"]],
+     ["② 组成 / 化学物种",["CHEMICAL_SPECIES","INTERMEDIATE","MATERIAL"]],
+     ["③ 原料性质",["PROPERTY","PARAMETER","CONDITION"]],
+     ["④ 反应性 / 反应行为",["REACTION","PHENOMENON"]],
+     ["⑤ 产品 / 性能结果",["PRODUCT","RESULT"]]
+   ],
+   maxNodes:170,maxEdges:300,maxSteps:5
+ },
+ M05_PROCESS_FLOW_EQUIPMENT_SYSTEM_ENGINEERING:{
+   title:"进料/物流 → 工艺步骤 → 设备/装置 → 操作条件 → 产品/结果",
+   roles:[
+     ["① 进料 / 物流",["FEEDSTOCK","MATERIAL","CHEMICAL_SPECIES"]],
+     ["② 工艺 / 操作步骤",["PROCESS","PROCESS_STEP","OPERATION","REACTION"]],
+     ["③ 设备 / 工业装置",["EQUIPMENT","INDUSTRIAL_UNIT"]],
+     ["④ 操作条件 / 参数",["PARAMETER","CONDITION","PROPERTY"]],
+     ["⑤ 产品 / 结果",["PRODUCT","RESULT"]]
+   ],
+   maxNodes:180,maxEdges:320,maxSteps:5
+ },
+ M06_KINETICS_THERMODYNAMICS_QUANTITATIVE_MODELING:{
+   title:"输入变量 → 模型/定量关系 → 模型参数 → 预测对象",
+   roles:[
+     ["① 输入变量 / 条件",["PARAMETER","PROPERTY","CONDITION"]],
+     ["② 模型 / 定量描述",["MODEL"]],
+     ["③ 反应 / 过程",["REACTION","PROCESS","PHENOMENON"]],
+     ["④ 预测对象 / 结果",["RESULT","PRODUCT","PROPERTY"]]
+   ],
+   maxNodes:150,maxEdges:260,maxSteps:4
+ },
+ M07_TECHNOLOGY_EVOLUTION_INDUSTRIALIZATION:{
+   title:"技术问题/目标 → 技术方案 → 工业装置 → 技术演化",
+   roles:[
+     ["① 技术 / 工艺方案",["TECHNOLOGY","PROCESS"]],
+     ["② 技术目标 / 关键概念",["CONCEPT","PHENOMENON","PROPERTY"]],
+     ["③ 工业装置",["INDUSTRIAL_UNIT","EQUIPMENT"]],
+     ["④ 技术演化 / 发展阶段",["TECHNOLOGY","PROCESS","DEVELOPMENT_STAGE","TIME"]],
+     ["⑤ 组织 / 人物",["ORGANIZATION","PERSON"]]
+   ],
+   maxNodes:150,maxEdges:260,maxSteps:4
+ }
+};
+
+const HIDDEN_TYPES={
+ M02_CATALYST_STRUCTURE_PROPERTY_FUNCTION:new Set(["PERSON","TIME","MECHANISM"]),
+ M04_FEEDSTOCK_COMPOSITION_PROPERTY_REACTIVITY:new Set(["MECHANISM"]),
+ M06_KINETICS_THERMODYNAMICS_QUANTITATIVE_MODELING:new Set(["CONCEPT"]),
+ M07_TECHNOLOGY_EVOLUTION_INDUSTRIALIZATION:new Set(["LOCATION","APPLICATION"])
+};
+
+// Relation-template story engine. Predicates are matched by normalized relation families,
+// so the engine remains robust to small schema naming variations.
+const REL_FAMILY={
+ composition:/CONSIST|COMPONENT|COMPOS|CONTAIN|MADE_OF|PART_OF|IS_A/,
+ property:/HAS_PROPERTY|PROPERTY_OF|HAS_PARAMETER|PARAMETER_OF|CHARACTER|ATTRIBUTE|MEASURED_BY/,
+ influence:/AFFECT|PROMOT|INHIBIT|CONTROL|CAUSE|ENABLE|IMPACT|CORRELAT|ENHANC|REDUC|INCREAS|DECREAS/,
+ reaction:/PARTICIP|CATALYZ|MECHANISM|REACTION|CONVERT|CRACK|TRANSFORM/,
+ transform:/PRODUC|TRANSFORM|FORM|GENERAT|CONVERT|YIELD|LEAD_TO|RESULT_IN/,
+ flow:/FLOW|FEED|ENTER|PASS|THROUGH|TRANSFER|RECYCLE|CIRCULAT/,
+ process:/HAS_STEP|PRECEDE|FOLLOW|SEQUENCE|NEXT_STEP|PART_OF|OPERAT/,
+ equipment:/USES_EQUIPMENT|CONDUCTED_IN|OCCURS_IN|EQUIPMENT|LOCATED_IN|INSTALLED_IN/,
+ model:/MODEL|PREDICT|EXPLAIN|DESCRIB|DEPENDS_ON|HAS_PARAMETER|FIT|ESTIMAT|CALCULAT/,
+ technology:/EVOLV|REPLACE|DEVELOP|APPL|INDUSTR|COMPARE|DERIV|INTRODUC|COMMERCIAL|SCALE_UP|IMPLEMENT/
+};
+
+const STORY_RULES={
+ M02_CATALYST_STRUCTURE_PROPERTY_FUNCTION:[
+   [0,0,["composition"]],
+   [0,1,["composition","property"]],
+   [0,2,["influence","reaction"]],
+   [1,2,["influence","reaction"]],
+   [2,3,["transform","influence"]],
+   [0,3,["influence","transform"]]
+ ],
+ M03_REACTION_CHEMISTRY_PATHWAY_MECHANISM:[
+   [0,1,["reaction","influence"]],
+   [1,1,["process","reaction"]],
+   [1,2,["transform","reaction"]],
+   [2,1,["reaction","transform"]],
+   [2,2,["transform"]],
+   [1,3,["transform","influence"]],
+   [2,3,["transform"]]
+ ],
+ M04_FEEDSTOCK_COMPOSITION_PROPERTY_REACTIVITY:[
+   [0,1,["composition"]],
+   [0,2,["property"]],
+   [1,2,["property","influence"]],
+   [0,3,["reaction","influence"]],
+   [1,3,["reaction","influence"]],
+   [2,3,["influence"]],
+   [3,4,["transform","influence"]],
+   [0,4,["transform","influence"]]
+ ],
+ M05_PROCESS_FLOW_EQUIPMENT_SYSTEM_ENGINEERING:[
+   [0,1,["flow","reaction","process"]],
+   [0,2,["flow"]],
+   [1,1,["process"]],
+   [1,2,["equipment","process"]],
+   [2,2,["process","flow"]],
+   [1,3,["property","process"]],
+   [2,3,["property","process"]],
+   [1,4,["transform","flow"]],
+   [2,4,["transform","flow"]]
+ ],
+ M06_KINETICS_THERMODYNAMICS_QUANTITATIVE_MODELING:[
+   [0,1,["model","property"]],
+   [1,0,["model"]],
+   [1,2,["model","reaction"]],
+   [1,3,["model","transform"]],
+   [0,2,["influence","reaction"]],
+   [0,3,["influence","model"]],
+   [2,3,["model","transform","influence"]]
+ ],
+ M07_TECHNOLOGY_EVOLUTION_INDUSTRIALIZATION:[
+   [0,1,["technology","influence","property"]],
+   [0,2,["technology","equipment"]],
+   [0,3,["technology"]],
+   [3,0,["technology"]],
+   [0,4,["technology"]],
+   [3,4,["technology"]]
+ ]
+};
+
+const M07_STRONG_SEED=/EVOLV|REPLACE|DEVELOP|APPL|INDUSTR|COMPARE|DERIV|INTRODUC|COMMERCIAL|SCALE_UP|IMPLEMENT/;
+const STORY_SEED_CACHE=new Map();
+const M01_CAT=["催化剂","原料","设备 / 工业装置","工艺","反应"];
+const M01_NUM=["反应温度","再生温度","反应压力","再生压力","剂油比","空速","反应时间","处理量 / 流量","转化率"];
+const M01_PERF=["收率","选择性","产物 / 产品分布"];
+const INPUT_CATS=new Set(["催化剂","原料"]),RESULT_CATS=new Set(["转化率","收率","选择性","产物 / 产品分布","其他结果 / 性能"]);
+
+function singleModule(){return mods.size===1?[...mods][0]:null}
+function hasM(n,m){return (n.modules||[]).includes(m)||n.primary_module===m}
+function candidates(){return GDATA.nodes.filter(n=>mods.size&&[...mods].some(m=>hasM(n,m)))}
+function typeZh(t){return (CFG.entity_type_zh||{})[t]||t}
+function relationZh(r){return (CFG.relation_zh||{})[r]||r||"相关"}
+
+function initIndexes(){NODE=new Map(GDATA.nodes.map(n=>[String(n.id),n]));INC=new Map(GDATA.nodes.map(n=>[String(n.id),[]]));GDATA.links.forEach(l=>{let s=gid(l.source),t=gid(l.target);if(!INC.has(s))INC.set(s,[]);if(!INC.has(t))INC.set(t,[]);INC.get(s).push(l);INC.get(t).push(l)});uniq(GDATA.nodes.map(n=>n.type)).sort().forEach((t,i)=>COL[t]=PAL[i%PAL.length]);SEEDSET={};Object.entries((STORYCTX||{}).seed_nodes||{}).forEach(([m,ids])=>SEEDSET[m]=new Set((ids||[]).map(String)))}
+
+function buildMods(){let b=document.getElementById("mods");b.innerHTML="";CFG.modules.forEach(m=>{let x=document.createElement("button");x.className="module";x.dataset.id=m.id;x.innerHTML=`${esc(m.label)}<span class="n">${m.node_count}</span>`;x.onclick=()=>{mods.has(m.id)?mods.delete(m.id):mods.add(m.id);sel.clear();ranges={};syncMods();buildFilters();chips();clearGraph()};b.appendChild(x)});syncMods()}
+function syncMods(){
+  document.querySelectorAll(".module").forEach(x=>x.classList.toggle("active",mods.has(x.dataset.id)));
+  document.getElementById("mc").textContent=`已选 ${mods.size} 个`;
+  let sm=singleModule();
+  document.getElementById("caseControl").style.display=mods.has(M01)?"inline":"none";
+  let note=document.getElementById("modeNote");
+  if(sm===M01){
+    note.textContent="M01 实验 CASE 视图：共享催化剂/原料/条件/结果节点；关键操作条件与性能值使用复选框选择，多个 CASE 仍可连接同一个共享数值节点。";
+  }else if(sm&&VIEW[sm]){
+    note.textContent=`${VIEW[sm].title}。所选实体只是故事入口：系统先在同一原书章节/表格上下文内组织真实关系，再通过共享 canonical 节点连接其他上下文；不跨上下文硬拼单条边。`;
+  }else if(mods.size>1){
+    note.textContent="多模块融合视图：各模块仍使用同一个共享节点池与关系池；跨模块同一实体只出现一次。";
+  }else{
+    note.textContent="M01–M07 共用同一节点池；模块只决定筛选入口和科学故事线。";
+  }
+}
+
+function facet(name,items,open=false){let s=document.createElement("div");s.className="facet"+(open?" open":"");s.innerHTML=`<div class="fh"><strong>${esc(name)}</strong><span class="n">${items.length}</span><span>▾</span></div><div class="fb"><input class="q" placeholder="检索 ${esc(name)}"><div class="rows"></div></div>`;s.querySelector(".fh").onclick=()=>s.classList.toggle("open");let rows=s.querySelector(".rows");items.forEach(it=>{let id=String(it.select_id||it.filter_key||it.entity_id||it.id),r=document.createElement("div");r.className="row";r.dataset.q=String(it.label||"").toLowerCase();r.innerHTML=`<input type="checkbox" value="${esc(id)}"><label>${esc(it.label)}</label>`;let cb=r.querySelector("input");cb.checked=sel.has(id);cb.onchange=()=>{cb.checked?sel.add(id):sel.delete(id);chips()};rows.appendChild(r)});s.querySelector(".q").oninput=e=>{let q=e.target.value.toLowerCase().trim();s.querySelectorAll(".row").forEach(r=>r.style.display=!q||r.dataset.q.includes(q)?"flex":"none")};return s}
+function m01NumericInfo(cat){let opts=CASE.filter_options?.[cat]||[],vals=[],units=new Set();opts.forEach(o=>{let n=pnum(o.value_text);if(n!==null){vals.push(n);let u=normUnit(String(o.value_text||"").replace(/[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?/,""));if(u)units.add(u)}});return{min:vals.length?Math.min(...vals):null,max:vals.length?Math.max(...vals):null,units:[...units].sort(),count:vals.length}}
+function rangeFacet(cat,open=false){let st=m01NumericInfo(cat),s=document.createElement("div");s.className="facet"+(open?" open":"");let uh=st.units.length>1?`<select class="unit"><option value="">请选择单位</option>${st.units.map(u=>`<option value="${esc(u)}">${esc(u)}</option>`).join("")}</select>`:`<span class="hint">${esc(st.units[0]||"")}</span>`;s.innerHTML=`<div class="fh"><strong>${esc(cat)}</strong><span class="n">${st.count}</span><span>▾</span></div><div class="fb"><div class="range"><input class="min" type="number" step="any" placeholder="Min ${st.min??""}"><input class="max" type="number" step="any" placeholder="Max ${st.max??""}">${uh}</div><div class="hint">留空表示不限制。${st.units.length>1?"存在多种原书单位，范围筛选时请选择单位。":""}</div></div>`;s.querySelector(".fh").onclick=()=>s.classList.toggle("open");let min=s.querySelector(".min"),max=s.querySelector(".max"),unit=s.querySelector(".unit");let sync=()=>ranges[cat]={min:min.value===""?null:Number(min.value),max:max.value===""?null:Number(max.value),unit:unit?unit.value:(st.units[0]||"")};min.oninput=sync;max.oninput=sync;if(unit)unit.onchange=sync;sync();return s}
+
+function buildM01Filters(b){document.getElementById("filterTitle").textContent="② M01 实验筛选";let t=document.createElement("div");t.className="group-title";t.textContent="实验对象";b.appendChild(t);M01_CAT.forEach((cat,i)=>{let items=(CASE.facets?.[cat]||[]).map(x=>({entity_id:x.entity_id,label:x.label}));if(items.length)b.appendChild(facet(cat,items,i<2))});let t2=document.createElement("div");t2.className="group-title";t2.textContent="关键操作条件 / 性能范围";b.appendChild(t2);M01_NUM.forEach((cat,i)=>{let items=(CASE.filter_options?.[cat]||[]).map(o=>({select_id:o.filter_key,label:o.display_label||o.value_text||o.base_label||o.filter_key}));if(items.length)b.appendChild(facet(cat,items,i<4))});let t3=document.createElement("div");t3.className="group-title";t3.textContent="性能 / 产品指标（可选）";b.appendChild(t3);M01_PERF.forEach(cat=>{let items=(CASE.facets?.[cat]||[]).map(x=>({entity_id:x.entity_id,label:x.label}));if(items.length)b.appendChild(facet(cat,items,false))});document.getElementById("fc").textContent="共享实体 + 条件值复选框"}
+
+function buildSingleModuleFilters(b,m){
+  document.getElementById("filterTitle").textContent=`② ${VIEW[m].title}`;
+  let hidden=HIDDEN_TYPES[m]||new Set();
+  let cs=candidates().filter(n=>!hidden.has(n.type)&&contextSeedAllowed(m,n));
+  let byType=new Map();
+  cs.forEach(n=>{if(!byType.has(n.type))byType.set(n.type,[]);byType.get(n.type).push(n)});
+  let shown=new Set(),openCount=0,total=0;
+
+  VIEW[m].roles.forEach(([gname,types])=>{
+    let gt=document.createElement("div");gt.className="group-title";gt.textContent=gname;
+    let holder=document.createDocumentFragment(),hasAny=false;
+    types.forEach(t=>{
+      let items=(byType.get(t)||[]).filter(n=>!shown.has(String(n.id))).map(n=>({entity_id:n.id,label:n.name,type:n.type}));
+      if(!items.length)return;
+      hasAny=true;
+      items.sort((a,b)=>a.label.localeCompare(b.label,"zh-CN"));
+      holder.appendChild(facet(typeZh(t),items,openCount++<4));
+      items.forEach(x=>shown.add(String(x.entity_id)));
+      total+=items.length;
+    });
+    if(hasAny){b.appendChild(gt);b.appendChild(holder)}
+  });
+
+  if(!total){
+    let msg=document.createElement("div");msg.className="meta";
+    msg.textContent="当前模块没有可作为上下文故事入口的实体。入口必须在原书同一章节/表格上下文中参与该模块核心关系。";
+    b.appendChild(msg);
+  }
+  document.getElementById("fc").textContent=`${total} 个故事入口`;
+}
+function buildMultiFilters(b){document.getElementById("filterTitle").textContent="② 多模块共享实体筛选";let cs=candidates(),mp=new Map();cs.forEach(n=>{if(!mp.has(n.type))mp.set(n.type,[]);mp.get(n.type).push({entity_id:n.id,label:n.name})});[...mp.keys()].sort().forEach((t,i)=>b.appendChild(facet(typeZh(t),mp.get(t).sort((a,b)=>a.label.localeCompare(b.label,"zh-CN")),i<5)));document.getElementById("fc").textContent=`${cs.length} 个共享实体`}
+function buildFilters(){let b=document.getElementById("filters");b.innerHTML="";if(!mods.size){b.innerHTML='<div class="meta">请先选择一个或多个模块。</div>';document.getElementById("fc").textContent="0";return}let sm=singleModule();if(sm===M01)buildM01Filters(b);else if(sm&&VIEW[sm])buildSingleModuleFilters(b,sm);else buildMultiFilters(b);chips()}
+
+function selectedLabel(x){let n=NODE.get(String(x));if(n)return n.name;let o=(CASE?.filter_option_map||{})[String(x)];return o?.display_label||o?.value_text||o?.base_label||String(x)}
+function chips(){let box=document.getElementById("selbox"),wrap=document.getElementById("chips");wrap.innerHTML="";document.getElementById("sc").textContent=sel.size;box.style.display=sel.size?"block":"none";[...sel].forEach(x=>{let label=selectedLabel(x),c=document.createElement("span");c.className="chip";c.innerHTML=`${esc(label)} <button>×</button>`;c.querySelector("button").onclick=()=>{sel.delete(x);document.querySelectorAll(`input[type=checkbox][value="${CSS.escape(x)}"]`).forEach(y=>y.checked=false);chips()};wrap.appendChild(c)})}
+
+function activeRanges(){let out=[];Object.entries(ranges).forEach(([cat,r])=>{if(r.min===null&&r.max===null)return;let st=m01NumericInfo(cat);if(st.units.length>1&&!r.unit)return;out.push({cat,...r})});return out}
+function obsRange(o,r){if(String(o.category||"")!==r.cat)return false;let v=pnum(o.raw_value);if(v===null)return false;let u=normUnit(o.unit);if(r.unit&&u!==r.unit)return false;if(r.min!==null&&v<r.min)return false;if(r.max!==null&&v>r.max)return false;return true}
+function matchingCases(){let ids=[...sel],rs=activeRanges();if(!ids.length&&!rs.length)return[];return CASE.cases.map(c=>{let members=new Set(c.entity_ids||[]),filterKeys=new Set(c.filter_keys||[]),score=0;ids.forEach(x=>{let sx=String(x);if(sx.startsWith("M01F::")?filterKeys.has(sx):members.has(sx))score++});rs.forEach(r=>{if((c.observations||[]).some(o=>obsRange(o,r)))score++});return{caseObj:c,score}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||((b.caseObj.observations||[]).length-(a.caseObj.observations||[]).length))}
+function sharedObsKey(o){if(M01_CAT.includes(o.category))return String(o.base_entity_id);let unit=normUnit(o.unit),raw=(o.raw_value===null||o.raw_value===undefined||o.raw_value==="")?String(o.display_label||""):String(o.raw_value),m=raw.match(/[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?/),value=m?String(Number(m[0])):raw.trim();return`M01VAL::${o.category}::${o.base_entity_id}::${value}::${unit}`}
+function stageOf(o){if(INPUT_CATS.has(o.category))return"INPUT";if(RESULT_CATS.has(o.category))return"RESULT";return"PROCESS"}
+function buildM01Graph(matches){let lv=document.getElementById("caseLimit").value,rows=lv==="ALL"?matches:matches.slice(0,Number(lv)),nodeMap=new Map(),links=[];function add(n){if(!nodeMap.has(n.id))nodeMap.set(n.id,n);return nodeMap.get(n.id)}rows.forEach(m=>{let c=m.caseObj,cn=add({id:c.id,name:c.label,node_kind:"CASE",case_meta:c,match_score:m.score});(c.observations||[]).forEach(o=>{let key=sharedObsKey(o),base=NODE.get(String(o.base_entity_id)),st=stageOf(o),n;if(base&&M01_CAT.includes(o.category)){n=add({...base,node_kind:"CANONICAL",stage:st,shared:true,case_ids:[]})}else{n=add({id:key,name:o.display_label,node_kind:"VALUE",obs:o,stage:st,shared:true,case_ids:[]})}if(!n.case_ids)n.case_ids=[];if(!n.case_ids.includes(c.id))n.case_ids.push(c.id);let source=st==="RESULT"?cn.id:n.id,target=st==="RESULT"?n.id:cn.id;links.push({id:`M01LINK::${c.id}::${key}`,source,target,relation:o.relation,relation_zh:o.relation_zh||relationZh(o.relation),evidence_ids:o.evidence_ids||[],case_id:c.id})})});return{nodes:[...nodeMap.values()],links,total:matches.length,shown:rows.length}}
+
+function moduleAllowedNode(n){
+  if(!mods.size)return true;
+  return [...mods].some(m=>hasM(n,m));
+}
+
+function normRel(r){return String(r||"").trim().toUpperCase()}
+function relFamilyMatches(rel,fam){let rx=REL_FAMILY[fam];return !!(rx&&rx.test(normRel(rel)))}
+function rulePredicateMatches(rel,families){return (families||[]).some(f=>relFamilyMatches(rel,f))}
+
+function storyRoles(m,n){
+  let cfg=VIEW[m],out=[];
+  if(!cfg||!n)return out;
+  let hidden=HIDDEN_TYPES[m]||new Set();
+  if(hidden.has(n.type))return out;
+  cfg.roles.forEach((r,i)=>{if(r[1].includes(n.type))out.push(i)});
+  return out;
+}
+function roleAccepts(m,role,n){
+  let cfg=VIEW[m];
+  if(!cfg||!n||role<0||role>=cfg.roles.length)return false;
+  let hidden=HIDDEN_TYPES[m]||new Set();
+  return !hidden.has(n.type)&&cfg.roles[role][1].includes(n.type);
+}
+function storyNodeAllowed(m,n){return storyRoles(m,n).length>0}
+
+function matchingMoves(m,currentId,currentRole,l){
+  let s=gid(l.source),t=gid(l.target),rel=l.relation||"",rules=STORY_RULES[m]||[],moves=[];
+  for(let rule of rules){
+    let [fr,to,fams]=rule;
+    if(!rulePredicateMatches(rel,fams))continue;
+    // Forward: source role -> target role
+    if(currentId===s&&currentRole===fr){
+      let on=NODE.get(t);if(roleAccepts(m,to,on))moves.push({id:t,role:to,direction:"forward"});
+    }
+    // Backward traversal lets a selected later-stage node recover its scientific context.
+    if(currentId===t&&currentRole===to){
+      let on=NODE.get(s);if(roleAccepts(m,fr,on))moves.push({id:s,role:fr,direction:"backward"});
+    }
+    // Same-role relations such as composition/technology comparison may be stored either way.
+    if(fr===to&&currentRole===fr){
+      let other=currentId===s?t:(currentId===t?s:null);
+      if(other){let on=NODE.get(other);if(roleAccepts(m,to,on))moves.push({id:other,role:to,direction:"same"})}
+    }
+  }
+  return moves;
+}
+
+function edgeMatchesAnyStoryRule(m,l){
+  let rel=l.relation||"";
+  return (STORY_RULES[m]||[]).some(rule=>rulePredicateMatches(rel,rule[2]));
+}
+
+
+const CONTEXT_SEED_CACHE=new Map();
+const CONTEXT_GRAPH_CACHE=new Map();
+
+function validStoryEdge(m,l){
+  let s=gid(l.source),t=gid(l.target),sn=NODE.get(s),tn=NODE.get(t);
+  if(!sn||!tn||!storyNodeAllowed(m,sn)||!storyNodeAllowed(m,tn))return false;
+  for(let sr of storyRoles(m,sn))if(matchingMoves(m,s,sr,l).some(x=>x.id===t))return true;
+  for(let tr of storyRoles(m,tn))if(matchingMoves(m,t,tr,l).some(x=>x.id===s))return true;
+  return false;
+}
+function moduleContextIds(m,nodeId){return (((STORYCTX||{}).node_contexts||{})[m]||{})[String(nodeId)]||[]}
+function contextSeedAllowed(m,n){
+  if(!storyNodeAllowed(m,n))return false;
+  let pre=SEEDSET[m];if(pre&&pre.size&&!pre.has(String(n.id)))return false;
+  let key=`${m}::${n.id}`;if(CONTEXT_SEED_CACHE.has(key))return CONTEXT_SEED_CACHE.get(key);
+  let ids=moduleContextIds(m,n.id),ok=false;
+  for(let cid of ids){
+    let c=(STORYCTX.contexts||{})[cid];if(!c)continue;
+    let edges=(c.edges||[]).filter(l=>validStoryEdge(m,l));
+    if(!edges.some(l=>gid(l.source)===String(n.id)||gid(l.target)===String(n.id)))continue;
+    if(m==="M07_TECHNOLOGY_EVOLUTION_INDUSTRIALIZATION"&&!edges.some(l=>M07_STRONG_SEED.test(normRel(l.relation))))continue;
+    ok=true;break;
+  }
+  CONTEXT_SEED_CACHE.set(key,ok);return ok;
+}
+function contextValidEdges(m,cid){
+  let key=`${m}::${cid}`;if(CONTEXT_GRAPH_CACHE.has(key))return CONTEXT_GRAPH_CACHE.get(key);
+  let c=(STORYCTX.contexts||{})[cid],edges=c?(c.edges||[]).filter(l=>validStoryEdge(m,l)):[];
+  CONTEXT_GRAPH_CACHE.set(key,edges);return edges;
+}
+function contextComponentGraph(m,cid,anchors,maxNodes=70,maxEdges=120){
+  let c=(STORYCTX.contexts||{})[cid];if(!c)return{nodes:[],links:[],context_id:cid};
+  let edges=contextValidEdges(m,cid);if(!edges.length)return{nodes:[],links:[],context_id:cid};
+  let adj=new Map();edges.forEach(l=>{let s=gid(l.source),t=gid(l.target);if(!adj.has(s))adj.set(s,[]);if(!adj.has(t))adj.set(t,[]);adj.get(s).push(l);adj.get(t).push(l)});
+  let starts=[...new Set((anchors||[]).map(String).filter(id=>adj.has(id)))];if(!starts.length)return{nodes:[],links:[],context_id:cid};
+  let seen=new Set(starts),q=[...starts],lm=new Map();
+  while(q.length&&seen.size<maxNodes&&lm.size<maxEdges){
+    let id=q.shift();for(let l of (adj.get(id)||[])){if(lm.size>=maxEdges)break;let s=gid(l.source),t=gid(l.target),other=s===id?t:s;lm.set(String(l.id||l.canonical_relation_id||`${s}|${l.relation}|${t}`),l);if(!seen.has(other)&&seen.size<maxNodes){seen.add(other);q.push(other)}}
+  }
+  let nodes=[...seen].map(id=>NODE.get(id)).filter(Boolean);
+  let links=[...lm.values()].filter(l=>seen.has(gid(l.source))&&seen.has(gid(l.target))).map(l=>({...l,context_ids:uniq([...(l.context_ids||[]),cid])}));
+  return{nodes,links,context_id:cid,context:c};
+}
+function contextScore(m,cid,anchors,selectedIds,bridge=false){
+  let c=(STORYCTX.contexts||{})[cid];if(!c)return null;let g=contextComponentGraph(m,cid,anchors);if(!g.links.length)return null;
+  let ids=new Set(g.nodes.map(n=>String(n.id))),selHits=[...selectedIds].filter(x=>ids.has(String(x))).length,shared=[...(anchors||[])].filter(x=>ids.has(String(x))).length;
+  let roles=new Set();g.nodes.forEach(n=>storyRoles(m,n).forEach(r=>roles.add(r)));
+  let primary=(g.links||[]).filter(l=>l.primary_module===m||(l.primary_modules||[]).includes(m)).length;
+  let layerBonus=c.source_layer==="TEXT"?8:c.source_layer==="TABLE"?5:2;
+  let score=(bridge?shared*35:selHits*120)+Math.min(g.links.length,24)*2+roles.size*10+primary*3+layerBonus;
+  return{cid,score,graph:g,selHits,shared,roleCount:roles.size,primary};
+}
+function selectStoryContexts(m){
+  let selectedIds=new Set([...sel].map(String)),seedCands=new Set();selectedIds.forEach(id=>moduleContextIds(m,id).forEach(cid=>seedCands.add(cid)));
+  let scored=[];for(let cid of seedCands){let x=contextScore(m,cid,[...selectedIds],selectedIds,false);if(x&&x.selHits>0)scored.push(x)}
+  scored.sort((a,b)=>b.score-a.score||b.graph.links.length-a.graph.links.length);
+  let chosen=[],chosenIds=new Set(),covered=new Set();
+  for(let sid of selectedIds){let best=scored.find(x=>!chosenIds.has(x.cid)&&x.graph.nodes.some(n=>String(n.id)===sid));if(best&&chosen.length<6){chosen.push(best);chosenIds.add(best.cid);best.graph.nodes.forEach(n=>covered.add(String(n.id)))}}
+  for(let x of scored){if(chosen.length>=6)break;if(chosenIds.has(x.cid))continue;chosen.push(x);chosenIds.add(x.cid);x.graph.nodes.forEach(n=>covered.add(String(n.id)))}
+  for(let round=0;round<2&&chosen.length<10;round++){
+    let bridgeCands=new Set();[...covered].forEach(id=>moduleContextIds(m,id).forEach(cid=>{if(!chosenIds.has(cid))bridgeCands.add(cid)}));
+    let bs=[];for(let cid of bridgeCands){let x=contextScore(m,cid,[...covered],selectedIds,true);if(!x||x.shared<1)continue;let newCount=x.graph.nodes.filter(n=>!covered.has(String(n.id))).length;if(newCount<1||x.graph.links.length<1)continue;x.newCount=newCount;x.score+=Math.min(newCount,10)*2;bs.push(x)}
+    bs.sort((a,b)=>b.score-a.score||b.newCount-a.newCount);let take=round===0?3:1;
+    for(let x of bs.slice(0,take)){if(chosen.length>=10)break;chosen.push(x);chosenIds.add(x.cid);x.graph.nodes.forEach(n=>covered.add(String(n.id)))}
+  }
+  return chosen;
+}
+function storyGraph(m){
+  let chosen=selectStoryContexts(m);if(!chosen.length)return{nodes:[],links:[],contexts:[]};
+  let merged=mergeGraphs(...chosen.map(x=>x.graph)),cfg=VIEW[m]||{},maxNodes=cfg.maxNodes||180,maxEdges=cfg.maxEdges||320;
+  if(merged.nodes.length>maxNodes){let keep=new Set(merged.nodes.slice(0,maxNodes).map(n=>String(n.id)));[...sel].forEach(id=>keep.add(String(id)));merged.nodes=merged.nodes.filter(n=>keep.has(String(n.id)));merged.links=merged.links.filter(l=>keep.has(gid(l.source))&&keep.has(gid(l.target))).slice(0,maxEdges)}else merged.links=merged.links.slice(0,maxEdges);
+  merged.contexts=chosen.map(x=>({id:x.cid,score:x.score,source_layer:x.graph.context?.source_layer||"",section_id:x.graph.context?.section_id||"",source_table_id:x.graph.context?.source_table_id||"",pages:x.graph.context?.pages||[],evidence_ids:x.graph.context?.evidence_ids||[]}));return merged;
+}
+
+function multiModuleGraph(){
+  // Multi-module: merge each selected module's story graph on the same canonical node IDs.
+  let graphs=[];
+  [...mods].filter(m=>m!==M01&&VIEW[m]).forEach(m=>graphs.push(storyGraph(m)));
+  if(!graphs.length){
+    // fallback for unusual selections
+    let seen=new Set(sel),links=[];
+    [...sel].forEach(id=>(INC.get(id)||[]).forEach(l=>{
+      let s=gid(l.source),t=gid(l.target),other=s===id?t:s;
+      if(NODE.has(other)){seen.add(other);links.push(l)}
+    }));
+    return {nodes:[...seen].map(id=>NODE.get(id)).filter(Boolean),links};
+  }
+  return mergeGraphs(...graphs);
+}
+
+function releaseLayout(nodes){(nodes||[]).forEach(n=>{n.fx=undefined;n.fy=undefined;n.fz=undefined;n.__f=false})}
+
+function mergeGraphs(...graphs){let nm=new Map(),lm=new Map();graphs.forEach(g=>{(g?.nodes||[]).forEach(n=>{let id=String(n.id);if(!nm.has(id))nm.set(id,{...n,story_context_ids:uniq(n.story_context_ids||[])});else{let old=nm.get(id);if(n.case_ids)old.case_ids=uniq([...(old.case_ids||[]),...n.case_ids]);old.story_context_ids=uniq([...(old.story_context_ids||[]),...(n.story_context_ids||[])]);}});(g?.links||[]).forEach(l=>{let k=String(l.id||l.canonical_relation_id||`${gid(l.source)}|${l.relation||l.relation_zh}|${gid(l.target)}`);if(!lm.has(k))lm.set(k,{...l,evidence_ids:uniq(l.evidence_ids||[]),context_ids:uniq(l.context_ids||[])});else{let old=lm.get(k);old.evidence_ids=uniq([...(old.evidence_ids||[]),...(l.evidence_ids||[])]);old.context_ids=uniq([...(old.context_ids||[]),...(l.context_ids||[])]);old.support_count=Math.max(old.support_count||0,l.support_count||0);}})});return{nodes:[...nm.values()],links:[...lm.values()]}}
+function search(){
+  if(!mods.size){
+    document.getElementById("status").textContent="请先选择模块。";
+    return;
+  }
+
+  let sm=singleModule();
+
+  // M01 behavior intentionally unchanged.
+  if(sm===M01){
+    if(!sel.size&&!activeRanges().length){
+      document.getElementById("status").textContent="至少选择一个实体，或填写一个数值范围。";
+      return;
+    }
+    let ms=matchingCases();
+    if(!ms.length){
+      clearGraph();
+      document.getElementById("status").textContent="没有实验命中当前任意筛选条件。";
+      return;
+    }
+    let d=buildM01Graph(ms);
+    render(d);
+    document.getElementById("status").textContent=`M01：命中 ${d.total} 个实验，显示 ${d.shown} 个；相同实体/数值只显示一个共享节点。`;
+    return;
+  }
+
+  if(!sel.size){
+    document.getElementById("status").textContent="请至少选择一个实体标签。";
+    return;
+  }
+
+  if(sm&&VIEW[sm]){
+    let d=storyGraph(sm);
+    releaseLayout(d.nodes);
+    render(d);
+    document.getElementById("status").textContent=`${VIEW[sm].title}：${d.nodes.length} 个共享节点 / ${d.links.length} 条关系 / ${(d.contexts||[]).length} 个原书上下文。`;
+    return;
+  }
+
+  // Multi-module fusion. M01 can be merged with the other module stories.
+  let sci=multiModuleGraph();
+  if(mods.has(M01)){
+    let ms=matchingCases();
+    let caseGraph=ms.length?buildM01Graph(ms):{nodes:[],links:[],total:0,shown:0};
+    let d=mergeGraphs(sci,caseGraph);
+    releaseLayout(d.nodes);
+    render(d);
+    document.getElementById("status").textContent=`多模块融合：${d.nodes.length} 个共享节点 / ${d.links.length} 条关系；其中匹配 M01 实验 ${caseGraph.total||0} 个，显示 ${caseGraph.shown||0} 个。`;
+  }else{
+    releaseLayout(sci.nodes);
+    render(sci);
+    document.getElementById("status").textContent=`多模块故事融合：${sci.nodes.length} 个共享节点 / ${sci.links.length} 条关系。`;
+  }
+}
+
+function nodeColor(n){if(n.node_kind==="CASE")return"#555";if(n.node_kind==="VALUE")return n.stage==="RESULT"?"#C23B7A":"#246EB9";return COL[n.type]||"#444"}function nodeSize(n){if(n.node_kind==="CASE")return 13;if(n.node_kind==="VALUE")return 7;return Math.min(15,5+Math.log2(Math.max(1,n.degree||1))*1.5)}
+function makeGraph(){FG=ForceGraph3D()(document.getElementById("graph")).backgroundColor("#fff").showNavInfo(false).nodeLabel(n=>n.name).nodeThreeObject(n=>{let g=new THREE.Group(),s=nodeSize(n),m=new THREE.Mesh(new THREE.SphereGeometry(s,18,18),new THREE.MeshPhongMaterial({color:nodeColor(n),opacity:.9,transparent:true}));g.add(m);let t=new SpriteText(n.name);t.color="#000000";t.textHeight=n.node_kind==="CASE"?5.5:4.2;t.position.y=s+4;t.backgroundColor="rgba(255,255,255,.91)";t.padding=1;g.add(t);return g}).linkThreeObject(l=>{let t=new SpriteText(l.relation_zh||relationZh(l.relation));t.color="#222";t.textHeight=2.9;t.backgroundColor="rgba(255,255,255,.87)";t.padding=.55;return t}).linkThreeObjectExtend(true).linkPositionUpdate((s,{start,end})=>{s.position.x=(start.x+end.x)/2;s.position.y=(start.y+end.y)/2;s.position.z=(start.z+end.z)/2}).linkDirectionalArrowLength(4).linkDirectionalArrowRelPos(.9).linkColor(()=>"rgba(70,70,70,.36)").onNodeClick(showNode).onLinkClick(showLink).onNodeRightClick(n=>{if(n.__f){n.__f=false;n.fx=n.fy=n.fz=undefined}else{n.__f=true;n.fx=n.x;n.fy=n.y;n.fz=n.z}FG.d3ReheatSimulation()});FG.d3Force("charge").strength(-125);FG.d3Force("link").distance(115).strength(.08);FG.scene().add(new THREE.AmbientLight(0xffffff,1))}
+function render(d){FG.graphData(d);FG.d3ReheatSimulation();setTimeout(()=>FG.zoomToFit(650,55),450);legend(d.nodes)}
+function legend(nodes){let b=document.getElementById("legend");b.innerHTML="";let types=[];if(nodes.some(n=>n.node_kind==="CASE"))types.push(["实验 CASE","#555"]);if(nodes.some(n=>n.node_kind==="VALUE"))types.push(["实验数值节点","#246EB9"]);uniq(nodes.filter(n=>n.type).map(n=>n.type)).sort().forEach(t=>types.push([typeZh(t),COL[t]||"#444"]));types.forEach(([label,c])=>{let d=document.createElement("div");d.className="leg";d.innerHTML=`<span class="dot" style="background:${c}"></span>${esc(label)}`;b.appendChild(d)})}
+
+function pageImagesForEvidence(e){
+  let imgs=uniq(e.page_images||[]);
+  if(imgs.length)return imgs;
+  return uniq((e.pages||[]).map(p=>`pages/page_${String(p).padStart(4,"0")}.png`));
+}
+function evcards(ids){
+  let es=uniq(ids).map(x=>EVID[x]).filter(Boolean).slice(0,40);
+  if(!es.length)return'<div class="meta">该节点当前没有可追溯证据记录。</div>';
+  return es.map(e=>{
+    let imgs=pageImagesForEvidence(e).map(p=>`<a href="${esc(p)}" target="_blank"><img class="page" loading="lazy" src="${esc(p)}" onerror="this.parentElement.style.display='none'"></a>`).join("");
+    return `<div class="card"><b>${esc(e.evidence_type||"证据")} · ${esc(e.evidence_id)}</b><div class="meta">来源层：${esc(e.source_layer)}${(e.pages||[]).length?` · 页码 ${esc((e.pages||[]).join(", "))}`:""}</div>${e.text?`<div class="text">${esc(e.text)}</div>`:""}${imgs||'<div class="meta">已记录页码，但页面 PNG 尚未生成。</div>'}</div>`;
+  }).join("");
+}
+function nodeEvidenceIds(n){
+  let ids=[...(n.evidence_ids||[]),...(n.relation_evidence_ids||[])];
+  if(n.node_kind==="CASE"){
+    let c=n.case_meta||{};
+    ids.push(...(c.evidence_ids||[]));
+    (c.observations||[]).forEach(o=>ids.push(...(o.evidence_ids||[])));
+  }
+  if(n.node_kind==="VALUE"&&n.obs)ids.push(...(n.obs.evidence_ids||[]));
+  let gd=FG?FG.graphData():{links:[]},nid=String(n.id);
+  (gd.links||[]).forEach(l=>{
+    if(gid(l.source)===nid||gid(l.target)===nid)ids.push(...(l.evidence_ids||[]));
+  });
+  return uniq(ids);
+}
+function showNode(n){
+  document.getElementById("right").style.display="block";
+  let b=document.getElementById("info"),ids=nodeEvidenceIds(n);
+  if(n.node_kind==="CASE"){
+    let c=n.case_meta;
+    b.innerHTML=`<div class="title">${esc(c.label)}</div><div class="meta"><b>CASE：</b>${esc(c.id)}<br><b>表格：</b>${esc(c.source_table_id||"")}<br><b>页码：</b>${esc((c.pages||[]).join(", "))}<br><b>完整记录：</b>${(c.observations||[]).length} 项</div><hr><h3>完整实验条件与结果</h3>`+(c.observations||[]).map(o=>`<div class="card"><b>${esc(o.category)}</b>：${esc(o.display_label)}</div>`).join("")+`<hr><h3>原书页面 / 证据</h3>${evcards(ids)}`;
+    return;
+  }
+  if(n.node_kind==="VALUE"){
+    let o=n.obs;
+    b.innerHTML=`<div class="title">${esc(n.name)}</div><div class="meta"><b>类别：</b>${esc(o.category)}<br><b>共享实验数：</b>${(n.case_ids||[]).length}</div><hr><h3>原书页面 / 证据</h3>${evcards(ids)}`;
+    return;
+  }
+  b.innerHTML=`<div class="title">${esc(n.name)}</div><div class="meta"><b>实体类型：</b>${esc(typeZh(n.type))}<br><b>主要模块：</b>${esc((CFG.module_label_map||{})[n.primary_module]||n.primary_module||"")}<br><b>相关模块：</b>${esc((n.modules||[]).map(m=>(CFG.module_label_map||{})[m]||m).join(" | "))}${n.case_ids?`<br><b>连接实验数：</b>${n.case_ids.length}`:""}</div><hr><h3>原书页面 / 证据</h3>${evcards(ids)}`;
+}
+function showLink(l){document.getElementById("right").style.display="block";document.getElementById("info").innerHTML=`<div class="title">${esc(l.relation_zh||relationZh(l.relation))}</div><div class="meta">${l.case_id?`实验：${esc(l.case_id)}<br>`:""}支持次数：${esc(l.support_count||1)}</div><hr><h3>关系证据</h3>${evcards(l.evidence_ids||[])}`}
+function clearGraph(){if(FG)FG.graphData({nodes:[],links:[]});document.getElementById("right").style.display="none";document.getElementById("legend").innerHTML="";document.getElementById("status").textContent="请选择筛选条件，然后点击检索。"}
+function reset(){mods.clear();sel.clear();ranges={};syncMods();buildFilters();chips();clearGraph()}
+async function load(){let[g,c,e,cc,sc]=await Promise.all([fetch("graph.json",{cache:"no-store"}),fetch("interface_config.json",{cache:"no-store"}),fetch("evidence.json",{cache:"no-store"}),fetch("m01_case_graph_v0_7.json",{cache:"no-store"}),fetch("story_context_v1_6.json",{cache:"no-store"})]);GDATA=await g.json();CFG=await c.json();EVID=await e.json();CASE=await cc.json();STORYCTX=await sc.json();initIndexes();buildMods();makeGraph();reset()}
+document.getElementById("search").onclick=search;document.getElementById("reset").onclick=reset;document.getElementById("center").onclick=()=>FG&&FG.zoomToFit(650,55);document.getElementById("close").onclick=()=>document.getElementById("right").style.display="none";load();
+</script>
+</body>
+</html>

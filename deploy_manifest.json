@@ -1,0 +1,89 @@
+{
+  "title": "《催化裂化化学与工艺》知识图谱",
+  "source_interface": "C:\\Users\\xuboy\\FCC-book-KG\\FCC-KG-interface",
+  "publish_root": "C:\\Users\\xuboy\\FCC-book-KG\\FCC-KG-GitHub-Pages",
+  "required_files": [
+    "index.html",
+    "graph.json",
+    "interface_config.json",
+    "evidence.json",
+    "m01_case_graph_v0_7.json",
+    "story_context_v1_6.json"
+  ],
+  "png_count": 1236,
+  "referenced_page_count_detected": 1236,
+  "missing_referenced_pages": [],
+  "site_size_mb": 634.45,
+  "largest_files": [
+    {
+      "path": "graph.json",
+      "size_mb": 50.18
+    },
+    {
+      "path": "m01_case_graph_v0_7.json",
+      "size_mb": 22.34
+    },
+    {
+      "path": "story_context_v1_6.json",
+      "size_mb": 12.37
+    },
+    {
+      "path": "evidence.json",
+      "size_mb": 5.76
+    },
+    {
+      "path": "pages/page_0020.png",
+      "size_mb": 1.58
+    },
+    {
+      "path": "pages/page_0011.png",
+      "size_mb": 1.56
+    },
+    {
+      "path": "pages/page_0012.png",
+      "size_mb": 1.56
+    },
+    {
+      "path": "pages/page_0015.png",
+      "size_mb": 1.55
+    },
+    {
+      "path": "pages/page_0026.png",
+      "size_mb": 1.55
+    },
+    {
+      "path": "pages/page_0027.png",
+      "size_mb": 1.54
+    },
+    {
+      "path": "pages/page_0021.png",
+      "size_mb": 1.54
+    },
+    {
+      "path": "pages/page_0024.png",
+      "size_mb": 1.52
+    },
+    {
+      "path": "pages/page_0013.png",
+      "size_mb": 1.52
+    },
+    {
+      "path": "pages/page_0029.png",
+      "size_mb": 1.52
+    },
+    {
+      "path": "pages/page_0014.png",
+      "size_mb": 1.51
+    }
+  ],
+  "files_over_100_mib": [],
+  "files_over_50_mib": [
+    {
+      "path": "graph.json",
+      "size_mb": 50.18
+    }
+  ],
+  "json_validation_errors": [],
+  "index_missing_expected_fetch_names": [],
+  "index_uses_relative_page_png_paths": true
+}
